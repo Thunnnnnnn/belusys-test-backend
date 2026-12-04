@@ -7,27 +7,27 @@ export class Teacher {
     id!: number;
 
     @Column({ type: 'varchar', length: 255 })
-    teacherCode!: string;
+    teacher_code!: string;
 
     @Column({ type: 'int' })
-    prefixId!: number;
+    prefix_id!: number;
 
     @ManyToOne(() => Prefix)
     @JoinColumn({ name: 'prefix_id' })
     prefix!: Prefix;
 
     @Column({ type: 'varchar', length: 255 })
-    firstName!: string;
+    first_name!: string;
 
     @Column({ type: 'varchar', length: 255 })
-    lastName!: string;
+    last_name!: string;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    createdAt!: Date;
+    created_at!: Date;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    updatedAt!: Date;
+    updated_at!: Date;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    deletedAt!: Date;
+    deleted_at!: Date;
 }
