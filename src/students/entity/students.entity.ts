@@ -9,44 +9,44 @@ export class Student {
     id!: number;
 
     @Column({ type: 'varchar', length: 255 })
-    studentCode!: string;
+    student_code!: string;
 
     @Column({ type: 'int' })
-    prefixId!: number;
+    prefix_id!: number;
 
     @ManyToOne(() => Prefix)
     @JoinColumn({ name: 'prefix_id' })
     prefix!: Prefix;
 
     @Column({ type: 'varchar', length: 255 })
-    firstName!: string;
+    first_name!: string;
 
     @Column({ type: 'varchar', length: 255 })
-    lastName!: string;
+    last_name!: string;
 
     @Column({ type: 'int' })
-    genderId!: number;
+    gender_id!: number;
 
     @ManyToOne(() => Gender)
     @JoinColumn({ name: 'gender_id' })
     gender!: Gender;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    birthDate!: Date;
+    birth_date!: Date;
 
     @Column({ type: 'int' })
-    gradeLevelId!: number;
+    grade_level_id!: number;
 
     @ManyToOne(() => GradeLevel)
     @JoinColumn({ name: 'grade_level_id' })
-    gradeLevel!: GradeLevel;
+    grade_level!: GradeLevel;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    createdAt!: Date;
+    created_at!: Date;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    updatedAt!: Date;
+    updated_at!: Date;
 
-    @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
-    deletedAt!: Date;
+    @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP', nullable: true })
+    deleted_at!: Date;
 }
