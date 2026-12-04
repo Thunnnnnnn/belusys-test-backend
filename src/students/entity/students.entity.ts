@@ -1,6 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Gender } from '../../genders/entity/genders.entity.js'; 
-import { GradeLevel } from '../../grade_levels/entity/grade-levels.entity.js';
+import { GradeLevel } from '../../grade_levels/entity/grade_levels.entity.js';
 import { Prefix } from '../../prefixes/entity/prefixes.entity.js';
 
 @Entity('students')

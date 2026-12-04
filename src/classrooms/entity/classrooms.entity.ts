@@ -1,5 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { GradeLevel } from '../../grade_levels/entity/grade-levels.entity.js';
+import { GradeLevel } from '../../grade_levels/entity/grade_levels.entity.js';
 import { Teacher } from '../../teachers/entity/teachers.entity.js';
 
 @Entity('classrooms')
