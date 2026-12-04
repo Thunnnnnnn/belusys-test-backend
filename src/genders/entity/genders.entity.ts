@@ -16,4 +16,7 @@ export class Gender {
 
   @Column({ type: 'int' })
   sort_order!: number;
+
+  @Column({ type: 'boolean', default: true })
+  is_active!: boolean;
 }

@@ -6,6 +6,8 @@ import { AppService } from './app.service.js';
 import { databaseConfig } from './database.config.js';
 import { StudentsModule } from './students/students.module.js';
 import { ClassroomsModule } from './classrooms/classrooms.module.js';
+import { PrefixesModule } from './prefixes/prefixes.module.js';
+import { GendersModule } from './genders/genders.module.js';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { ClassroomsModule } from './classrooms/classrooms.module.js';
     }),
     StudentsModule,
     ClassroomsModule,
+    PrefixesModule,
+    GendersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
