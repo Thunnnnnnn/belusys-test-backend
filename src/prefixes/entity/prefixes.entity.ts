@@ -22,7 +22,7 @@ export class Prefix {
     @Column({ type: 'int' })
     sort_order!: number;
 
-    @Column({ type: 'int', default: 1 })
-    is_active!: number;
+    @Column({ type: 'boolean', default: true })
+    is_active!: boolean;
 
 }
