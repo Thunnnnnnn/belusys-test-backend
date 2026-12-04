@@ -4,13 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { databaseConfig } from './database.config.js';
-import { Student } from './students/entity/students.entity.js';
-import { Teacher } from './teachers/entity/teachers.entity.js';
-import { Prefix } from './prefixes/entity/prefixes.entity.js';
-import { Gender } from './genders/entity/genders.entity.js'; 
-import { GradeLevel } from './grade_levels/entity/grade-levels.entity.js';
-import { Classroom } from './classrooms/entity/classrooms.entity.js'; 
-import { ClassroomStudent } from './classroom_students/entity/classroom_students.entity.js';
+import { StudentsModule } from './students/students.module.js';
 
 @Module({
   imports: [
@@ -19,7 +13,7 @@ import { ClassroomStudent } from './classroom_students/entity/classroom_students
       inject: [ConfigService],
       useFactory: databaseConfig,
     }),
-    TypeOrmModule.forFeature([Student, Teacher, Prefix, Gender, GradeLevel, Classroom, ClassroomStudent]),
+    StudentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
