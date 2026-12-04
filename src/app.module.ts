@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { databaseConfig } from './database.config.js';
 import { StudentsModule } from './students/students.module.js';
+import { ClassroomsModule } from './classrooms/classrooms.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { StudentsModule } from './students/students.module.js';
       useFactory: databaseConfig,
     }),
     StudentsModule,
+    ClassroomsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
