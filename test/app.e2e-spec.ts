@@ -19,7 +19,13 @@ describe('AppController (e2e)', () => {
       imports: [AppModule],
     })
       .overrideProvider(getDataSourceToken())
-      .useValue({ manager: {}, isInitialized: false })
+      .useValue({
+        manager: {},
+        isInitialized: false,
+        options: { type: 'mysql' },
+        entityMetadatas: [],
+        getRepository: vi.fn().mockReturnValue({}),
+      })
       .compile();
 
     app = moduleFixture.createNestApplication();
