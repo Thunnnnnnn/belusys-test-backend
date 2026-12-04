@@ -12,11 +12,11 @@ export class GradeLevel {
   name!: string;
 
   @Column({ type: 'varchar', length: 255 })
-  fullName!: string;
+  full_name!: string;
 
   @Column({ type: 'varchar', length: 255, default: 'PRIMARY' })
   stage!: string;
 
   @Column({ type: 'int' })
-  sortOrder!: number;
+  sort_order!: number;
 }

@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Gender } from '../../genders/entity/genders.entity.js'; 
 import { GradeLevel } from '../../grade_levels/entity/grade-levels.entity.js';
 import { Prefix } from '../../prefixes/entity/prefixes.entity.js';
@@ -14,7 +14,8 @@ export class Student {
     @Column({ type: 'int' })
     prefixId!: number;
 
-    @JoinTable()
+    @ManyToOne(() => Prefix)
+    @JoinColumn({ name: 'prefix_id' })
     prefix!: Prefix;
 
     @Column({ type: 'varchar', length: 255 })
@@ -26,7 +27,8 @@ export class Student {
     @Column({ type: 'int' })
     genderId!: number;
 
-    @JoinTable()
+    @ManyToOne(() => Gender)
+    @JoinColumn({ name: 'gender_id' })
     gender!: Gender;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
@@ -35,7 +37,8 @@ export class Student {
     @Column({ type: 'int' })
     gradeLevelId!: number;
 
-    @JoinTable()
+    @ManyToOne(() => GradeLevel)
+    @JoinColumn({ name: 'grade_level_id' })
     gradeLevel!: GradeLevel;
 
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })

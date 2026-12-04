@@ -12,8 +12,8 @@ export class Gender {
   name!: string;
 
   @Column({ type: 'varchar', length: 255 })
-  nameEn!: string;
+  name_en!: string;
 
   @Column({ type: 'int' })
-  sortOrder!: number;
+  sort_order!: number;
 }

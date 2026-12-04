@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Student } from '../../students/entity/students.entity.js';
 
 @Entity('classroom_students')
@@ -7,20 +7,21 @@ export class ClassroomStudent {
   id!: number;
 
   @Column({ type: 'int' })
-  classroomId!: number;
+  classroom_id!: number;
 
   @Column({ type: 'int' })
-  studentId!: number;
+  student_id!: number;
 
-  @JoinTable()
+  @ManyToOne(() => Student)
+  @JoinColumn({ name: 'student_id' })
   student!: Student;
 
   @Column({ type: 'int' })
-  academicYear!: number;
+  academic_year!: number;
 
   @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
-  addedAt!: Date;
+  added_at!: Date;
 
   @Column({ type: 'datetime' })
-  deletedAt!: Date;
+  deleted_at!: Date;
 }

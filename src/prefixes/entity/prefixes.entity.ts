@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Gender } from '../../genders/entity/genders.entity.js'; 
 
 @Entity('master_prefix')
@@ -10,18 +10,19 @@ export class Prefix {
     name!: string;
 
     @Column({ type: 'varchar', length: 255 })
-    shortName!: string;
+    short_name!: string;
 
     @Column({ type: 'int' })
-    genderId!: number;
+    gender_id!: number;
 
-    @JoinTable()
+    @ManyToOne(() => Gender)
+    @JoinColumn({ name: 'gender_id' })
     gender!: Gender;
 
     @Column({ type: 'int' })
-    sortOrder!: number;
+    sort_order!: number;
 
     @Column({ type: 'int', default: 1 })
-    isActive!: number;
+    is_active!: number;
 
 }

@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { GradeLevel } from '../../grade_levels/entity/grade-levels.entity.js';
 import { Teacher } from '../../teachers/entity/teachers.entity.js';
 
@@ -8,32 +8,34 @@ export class Classroom {
   id!: number;
 
   @Column({ type: 'varchar', length: 255 })
-  roomNo!: string;
+  room_no!: string;
 
   @Column({ type: 'varchar', length: 255 })
-  roomName!: string;
+  room_name!: string;
 
   @Column({ type: 'int' })
-  academicYear!: number;
+  academic_year!: number;
 
   @Column({ type: 'int' })
-  gradeLevelId!: number;
+  grade_level_id!: number;
 
-  @JoinTable()
-  gradeLevel!: GradeLevel;
+  @ManyToOne(() => GradeLevel)
+  @JoinColumn({ name: 'grade_level_id' })
+  grade_level!: GradeLevel;
 
   @Column({ type: 'int' })
-  homeroomTeacherId!: number;
+  homeroom_teacher_id!: number;
 
-  @JoinTable()
-  homeroomTeacher!: Teacher;
+  @ManyToOne(() => Teacher)
+  @JoinColumn({ name: 'homeroom_teacher_id' })
+  homeroom_teacher!: Teacher;
 
   @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
-  createdAt!: Date;
+  created_at!: Date;
 
   @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
-  updatedAt!: Date;
+  updated_at!: Date;
 
   @Column({ type: 'datetime' })
-  deletedAt!: Date;
+  deleted_at!: Date;
 }

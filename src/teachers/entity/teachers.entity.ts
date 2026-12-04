@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Prefix } from '../../prefixes/entity/prefixes.entity.js';
 
 @Entity('teachers')
@@ -12,7 +12,8 @@ export class Teacher {
     @Column({ type: 'int' })
     prefixId!: number;
 
-    @JoinTable()
+    @ManyToOne(() => Prefix)
+    @JoinColumn({ name: 'prefix_id' })
     prefix!: Prefix;
 
     @Column({ type: 'varchar', length: 255 })
