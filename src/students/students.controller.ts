@@ -12,8 +12,9 @@ export class StudentsController {
   getAllStudents(
     @Query('limit') limit?: string,
     @Query('page') page?: string,
-  ): Promise<Student[]> {
-    return this.studentsService.getAllStudents(limit, page);
+    @Query('search') search?: string,
+  ): Promise<{ data: Student[]; total: number }> {
+    return this.studentsService.getAllStudents(limit, page, search);
   }
 
   @Get(':id')

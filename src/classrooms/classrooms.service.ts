@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { IsNull, Raw, Repository } from "typeorm";
 import { Classroom } from "./entity/classrooms.entity.js";
@@ -65,7 +65,7 @@ export class ClassroomsService {
     async updateClassroom(id: number, classroom: UpdateClassroomDto): Promise<Classroom> {
         const existingClassroom = await this.classroomRepository.findOne({ where: { id } });
         if (!existingClassroom) {
-            throw new Error(`Classroom with id ${id} not found`);
+            throw new BadRequestException(`Classroom with id ${id} not found`);
         }
         const updatedClassroom = this.classroomRepository.merge(existingClassroom, classroom);
         const result = await this.classroomRepository.save(updatedClassroom);
@@ -75,7 +75,7 @@ export class ClassroomsService {
     async deleteClassroom(id: number): Promise<boolean> {
         const existingClassroom = await this.classroomRepository.findOne({ where: { id } });
         if (!existingClassroom) {
-            throw new Error(`Classroom with id ${id} not found`);
+            throw new BadRequestException(`Classroom with id ${id} not found`);
         }
         const result = await this.classroomRepository.softDelete(id);
         return result.affected !== 0;
