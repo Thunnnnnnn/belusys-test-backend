@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, DeleteDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Prefix } from '../../prefixes/entity/prefixes.entity.js';
 
 @Entity('teachers')
@@ -28,6 +28,6 @@ export class Teacher {
     @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
     updated_at!: Date;
 
-    @Column({ type: 'date', default: () => 'CURRENT_TIMESTAMP' })
+    @DeleteDateColumn({ type: 'datetime', nullable: true })
     deleted_at!: Date;
 }

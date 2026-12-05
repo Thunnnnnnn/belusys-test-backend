@@ -8,6 +8,8 @@ import { StudentsModule } from './students/students.module.js';
 import { ClassroomsModule } from './classrooms/classrooms.module.js';
 import { PrefixesModule } from './prefixes/prefixes.module.js';
 import { GendersModule } from './genders/genders.module.js';
+import { GradeLevelsModule } from './grade_levels/grade_levels.module.js';
+import { TeachersModule } from './teachers/teachers.module.js';
 
 @Module({
   imports: [
@@ -20,8 +22,10 @@ import { GendersModule } from './genders/genders.module.js';
     ClassroomsModule,
     PrefixesModule,
     GendersModule,
+    GradeLevelsModule,
+    TeachersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
