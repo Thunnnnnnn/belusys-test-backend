@@ -6,14 +6,15 @@ import { UpdateClassroomDto } from './dto/update_classroom.dto.js';
 
 @Controller('classrooms')
 export class ClassroomsController {
-  constructor(private readonly classroomsService: ClassroomsService) {}
+  constructor(private readonly classroomsService: ClassroomsService) { }
 
   @Get()
   getAllClassrooms(
     @Query('limit') limit?: string,
     @Query('page') page?: string,
-  ): Promise<Classroom[]> {
-    return this.classroomsService.getAllClassrooms(limit, page);
+    @Query('search') search?: string,
+  ): Promise<{ data: Classroom[], total: number }> {
+    return this.classroomsService.getAllClassrooms(limit, page, search);
   }
 
   @Get(':id')
