@@ -11,6 +11,7 @@ Nest.js + TypeORM
 
 ```bash
 npm install
+cp .env.example .env
 npm run start:dev
 ```
 
