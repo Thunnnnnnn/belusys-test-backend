@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, DeleteDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { GradeLevel } from '../../grade_levels/entity/grade_levels.entity.js';
 import { Teacher } from '../../teachers/entity/teachers.entity.js';
 
@@ -36,6 +36,6 @@ export class Classroom {
   @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
   updated_at!: Date;
 
-  @Column({ type: 'datetime' })
-  deleted_at!: Date;
+  @DeleteDateColumn({ type: 'datetime', nullable: true })
+  deleted_at!: Date | null;
 }
