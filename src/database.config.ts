@@ -6,6 +6,10 @@ export function databaseConfig(config: ConfigService): TypeOrmModuleOptions {
   if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
     throw new Error('DB_PORT must be an integer between 1 and 65535');
   }
+  const allowPublicKeyRetrieval = config.get<string>('DB_ALLOW_PUBLIC_KEY_RETRIEVAL');
+  if (allowPublicKeyRetrieval !== undefined && !['true', 'false'].includes(allowPublicKeyRetrieval)) {
+    throw new Error('DB_ALLOW_PUBLIC_KEY_RETRIEVAL must be true or false');
+  }
 
   return {
     type: 'mysql',
@@ -16,5 +20,6 @@ export function databaseConfig(config: ConfigService): TypeOrmModuleOptions {
     database: config.getOrThrow<string>('DB_DATABASE'),
     autoLoadEntities: true,
     synchronize: false,
+    extra: { allowPublicKeyRetrieval: allowPublicKeyRetrieval === 'true' },
   };
 }
