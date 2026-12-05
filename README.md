@@ -1,39 +1,24 @@
-# Belusys test backend
+# Belusys backend
 
-NestJS backend configured with TypeORM and MySQL. Requires Node.js 22 or later,
-npm, and a MySQL server. Docker Compose can be used to start a local MySQL server.
+Nest.js + TypeORM
 
-## Setup
+## Requirements
 
-```sh
+- Node.js 20.11 or newer
+- npm
+
+## Getting started
+
+```bash
 npm install
-cp .env.example .env
-docker compose up -d --wait
 npm run start:dev
 ```
 
-Alternatively, configure the `DB_*` values in `.env` for an existing MySQL
-server and create the database beforehand. The sample passwords are only for
-local development. Do not commit `.env` or use those passwords in production.
-When using Docker, MySQL's database and user settings are applied only when its
-data volume is first initialized.
+Port api [http://localhost:8080](http://localhost:8080).
 
-The API listens on `http://localhost:3000` by default; `GET /` returns
-`Hello World!`. Set `PORT` to change the HTTP port. The application requires a
-working database connection to start.
+Fortest [http://localhost:8080/hello](http://localhost:8080/hello).
 
-TypeORM automatically loads entities registered through `TypeOrmModule.forFeature`.
-Automatic schema synchronization is disabled; use migrations for schema changes.
+## Scripts
 
-## Verification
-
-```sh
-npm run build
-npm test
-npm run test:e2e
-npm run test:mysql
-```
-
-The e2e test uses a mock database connection for the HTTP route. `test:mysql`
-requires the configured MySQL server and checks both `SELECT 1` and the HTTP
-route using the actual TypeORM connection.
+- `npm run start:dev` — start the development server
+- `npm run build` — create a production build
